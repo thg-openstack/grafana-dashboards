@@ -1537,7 +1537,7 @@
       "id": 106,
       "type": "stat",
       "title": "Hosts reporting",
-      "description": "Hosts with a running openstack-network-exporter.",
+      "description": "Hosts with a running openstack-network-exporter that reports OVS datapath stats.",
       "datasource": {
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
@@ -1554,7 +1554,7 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "count(ovs_build_info{job=\"network_exporter\", os_region=~\"$region\", instance=~\"$host\"}) or vector(0)",
+          "expr": "count(count by (os_region, instance) (ovs_datapath_flows_total{job=\"network_exporter\", os_region=~\"$region\", instance=~\"$host\"})) or vector(0)",
           "refId": "A",
           "legendFormat": "__auto",
           "range": false,
